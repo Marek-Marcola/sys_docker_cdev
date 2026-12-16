@@ -2,7 +2,7 @@
 #
 # Docker/OCI image lifecycle management.
 
-VERSION_BIN="261126"
+VERSION_BIN="261217"
 
 SN="${0##*/}"
 ID="[${SN%.sh}]"
@@ -498,7 +498,7 @@ fi
 # stage: ARCHIVE
 #
 if [ $ARCHIVE -eq 1 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: ARCHIVE (DIR=$ARCHIVE_DIR)"
 
   if [ ! -d "$ARCHIVE_DIR" ]; then
@@ -527,7 +527,7 @@ fi
 # stage: INSTALL-RSYNC
 #
 if [ $INSTALL_RSYNC -eq 1 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: INSTALL-RSYNC (EVAL=$EVAL HL=$INSTALL_RSYNC_HL)"
 
   [[ $EVAL -ne 1 ]] && EVAL_OPT="-n" || EVAL_OPT=""
@@ -587,7 +587,7 @@ fi
 # stage: INSTALL-ANPB
 #
 if [ $INSTALL_ANPB -eq 1 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: INSTALL-ANPB (EVAL=$EVAL HP=$INSTALL_ANPB_HP)"
 
   if [ ! $(type -t anpb) ]; then
@@ -616,7 +616,7 @@ fi
 # stage: INFO
 #
 if [ $QUIET -eq 0 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: INFO"
 
   [[ -n $INFO ]] && echo "info    = ${INFO}"
@@ -673,7 +673,7 @@ fi
 # stage: ENV-SHOW
 #
 if [ $ESHOW -eq 1 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: ENV-SHOW"
 
   for f in /usr/local/etc/cdev.env $HOME/.cdev.env .cdev.env $CDEVENV; do
@@ -690,7 +690,7 @@ fi
 # stage: SPOOLER-LOAD
 #
 if [ $SLOAD -ne 0 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: SPOOLER-LOAD"
 
   if [ ! -f "$SDIR" -a ! -d "$SDIR" ]; then
@@ -771,7 +771,7 @@ fi
 # stage: SPOOLER-LIST
 #
 if [ $SLIST -ne 0 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: SPOOLER-LIST"
 
   if [ ! -d $SDIR ]; then
@@ -795,7 +795,7 @@ fi
 # stage: PULL
 #
 if [ $PULL -ne 0 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: PULL"
 
   set -ex
@@ -807,7 +807,7 @@ fi
 # stage: BUILD
 #
 if [ $BUILD -ne 0 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: BUILD"
 
   if [ "$REPO" = "" -o "$VER" = "" -o "$DFILE" = ""  ]; then
@@ -858,7 +858,7 @@ fi
 # stage: PUSH
 #
 if [ $PUSH -ne 0 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: PUSH"
 
   if [ "$REPO" = "" -o "$VER" = "" -o "$REGISTRY_HOST" = ""  ]; then
@@ -883,7 +883,7 @@ fi
 # stage: SAVE
 #
 if [ $SAVE -ne 0 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: SAVE"
 
   if [ "$REPO" = "" -o "$VER" = "" ]; then
@@ -926,7 +926,7 @@ fi
 # stage: LIST
 #
 if [ $LIST -eq 1 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: LIST"
 
   set -ex
@@ -938,7 +938,7 @@ fi
 # stage: LIST-REG
 #
 if [ $LIST -eq 2 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: LIST-REG"
 
   if [ "$REGISTRY_HOST" = ""  ]; then
@@ -960,7 +960,7 @@ fi
 # stage: DELETE-REG
 #
 if [ $DELR -ne 0 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: DELETE-REG (keep=$DELR,EVAL=$EVAL)"
 
   if [ "$REPO" = "" -o "$REGISTRY_HOST" = ""  ]; then
@@ -994,7 +994,7 @@ fi
 # stage: DELETE
 #
 if [ $DEL -ne 0 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: DELETE (keep=$DEL_KEEP,EVAL=$EVAL)"
 
   if [ "$REPO" = "" ]; then
@@ -1035,7 +1035,7 @@ fi
 # stage: HISTORY
 #
 if [ $HIST -ne 0 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: HISTORY"
 
   if [ "$REPO" = "" -o "$VER" = ""  ]; then
@@ -1055,7 +1055,7 @@ fi
 # stage: INSPECT
 #
 if [ $INSPECT -ne 0 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: INSPECT"
 
   if [ "$REPO" = "" -o "$VER" = ""  ]; then
@@ -1072,7 +1072,7 @@ fi
 # stage: PRUNE
 #
 if [ $PRUNE -ne 0 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: PRUNE (TYPE=$PRUNE_TYPE)"
 
   if [ "$PRUNE_TYPE" = "d" ]; then
@@ -1097,7 +1097,7 @@ fi
 # stage: BUILDF
 #
 if [ $BUILDF -ne 0 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: BUILD-FROM-LIST"
 
   if [ "$REPO" != "" ]; then
@@ -1118,7 +1118,7 @@ fi
 # stage: CHAIN
 #
 if [ $CHAIN -ne 0 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: CHAIN"
 
   if [ "$REPO" = "" -o "$VER" = ""  ]; then
@@ -1156,7 +1156,7 @@ fi
 # stage: FILES
 #
 if [ $FILES -ne 0 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: FILES"
 
   if [ "$REPO" = "" -o "$VER" = ""  ]; then
@@ -1173,7 +1173,7 @@ fi
 # stage: RUN
 #
 if [ $RUN -eq 1 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: RUN"
 
   if [ "$REPO" = "" ]; then
@@ -1193,7 +1193,7 @@ fi
 # stage: RUN-REG
 #
 if [ $RUN -eq 2 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: RUN-REG"
 
   if [ "$REPO" = "" -o "$REGISTRY_HOST" = ""  ]; then
@@ -1215,7 +1215,7 @@ fi
 # stage: RUN-K8S
 #
 if [ $RUN -eq 3 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: RUN-K8S"
 
   if [[ -z $REPO ]] || [[ -z $REGISTRY_HOST ]]; then
@@ -1238,7 +1238,7 @@ fi
 # stage: EXEC
 #
 if [ $EXEC -eq 1 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: EXEC"
 
   if [ "$REPO" = "" ]; then
