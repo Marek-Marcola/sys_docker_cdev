@@ -2,7 +2,7 @@
 #
 # Docker/OCI image lifecycle management.
 
-VERSION_BIN="261123"
+VERSION_BIN="261126"
 
 SN="${0##*/}"
 ID="[${SN%.sh}]"
@@ -1218,16 +1218,16 @@ if [ $RUN -eq 3 ]; then
   (( $s != 0 )) && echo; ((++s))
   echo "$ID: stage: RUN-K8S"
 
-  if [ "$REPO" = "" -o "$REGISTRY_HOST" = ""  ]; then
+  if [[ -z $REPO ]] || [[ -z $REGISTRY_HOST ]]; then
     echo "$ID: E: require repo,reg"
     exit 1
   fi
 
-  [[ "$VER" = "" ]] && T=latest || T=$VER
-  [[ "${ARGS2[*]}" = "" ]] && C="" || C="--command -- ${ARGS2[*]}"
+  [[ -z $VER ]] && T=latest || T=$VER
+  [[ -z ${ARGS2[*]} ]] && C="" || C="--command -- ${ARGS2[*]}"
   NAME=cdev-$REPO-$(shuf -zer -n5 {a..z} {0..9}|col -b)
   REG=$(echo $REGISTRY_HOST|awk '{print $1}'|sed -e 's#^http://##' -e 's#^https://##')
-  [[ "$REGP" != "" ]] && REG=${REG}/${REGP}
+  [[ -n $REGP ]] && REG=$REG/$REGP
 
   set -ex
   kubectl run $NAME --rm -ti --image=$REG/$REPO:$T --image-pull-policy=Always --restart=Never ${ARGS1[*]} $C
