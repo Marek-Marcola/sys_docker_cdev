@@ -77,7 +77,7 @@ ls | grep -q Dockerfile
 
 : ${COMM:=$(readlink -f ${BASH_SOURCE})}
 
-if [ $(type -t podman) ]; then
+if [[ $(type -t podman) ]]; then
   PODMAN=1
 fi
 
@@ -422,10 +422,10 @@ for f in /usr/local/etc/cdev.env $HOME/.cdev.env .cdev.env $CDEVENV; do
   fi
 done
 
-if [ "$RUN_OPT_CUSTOM1" != "" ]; then
+if [[ -n $RUN_OPT_CUSTOM1 ]]; then
   RUN_OPT_CUSTOM1=$(echo $RUN_OPT_CUSTOM1|xargs)
 fi
-if [ "$RUN_OPT_CUSTOM2" != "" ]; then
+if [[ -n $RUN_OPT_CUSTOM2 ]]; then
   RUN_OPT_CUSTOM2=$(echo $RUN_OPT_CUSTOM2|xargs)
 fi
 
@@ -439,7 +439,7 @@ VER=$(echo $VERS|awk '{printf "%s",$1}')
 [[ "$TAG" != ""  ]] && TAGS="$TAGS $TAG"
 [[ "$FREG" != "" ]] && FROM="$FREG/$FROM"
 
-TAGS=$(echo $TAGS|tr "," " ")
+TAGS=${TAGS//,/ }
 
 for t in $TAGS; do
   T="$T ${t}${SUFFIX}"
@@ -447,7 +447,7 @@ done
 
 TAGS=$(echo $T)
 
-if [ $DEBUG != 0 -o $BUILDKIT != 0 ]; then
+if [[ $DEBUG != 0 ]] || [[ $BUILDKIT != 0 ]]; then
   export DOCKER_BUILDKIT=1
   BUILD_OPT_DEBUG="--progress plain"
 fi
@@ -458,15 +458,15 @@ export BUILDAH_FORMAT
 : ${SRC_URI:="http://repo"}
 : ${SRC_OPT:="-sSL -f -k"}
 
-if [ "$DFILE" != "" ]; then
+if [[ -n $DFILE ]]; then
   :
-elif [ -f Dockerfile-${REPO}-${VER}${INST} ]; then
+elif [[ -f Dockerfile-${REPO}-${VER}${INST} ]]; then
   DFILE=Dockerfile-${REPO}-${VER}${INST}
-elif [ -f Dockerfile-${REPO}${INST} ]; then
+elif [[ -f Dockerfile-${REPO}${INST} ]]; then
   DFILE=Dockerfile-${REPO}${INST}
-elif [ -f Dockerfile-${VER}${INST} ]; then
+elif [[ -f Dockerfile-${VER}${INST} ]]; then
   DFILE=Dockerfile-${VER}${INST}
-elif [ -f Dockerfile${INST} ]; then
+elif [[ -f Dockerfile${INST} ]]; then
   DFILE=Dockerfile${INST}
 fi
 
@@ -672,7 +672,7 @@ fi
 #
 # stage: ENV-SHOW
 #
-if [ $ESHOW -eq 1 ]; then
+if (( ESHOW == 1 )) then
   (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: ENV-SHOW"
 
@@ -689,7 +689,7 @@ fi
 #
 # stage: SPOOLER-LOAD
 #
-if [ $SLOAD -ne 0 ]; then
+if (( SLOAD != 0 )) then
   (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: SPOOLER-LOAD"
 
@@ -770,7 +770,7 @@ fi
 #
 # stage: SPOOLER-LIST
 #
-if [ $SLIST -ne 0 ]; then
+if (( SLIST != 0 )) then
   (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: SPOOLER-LIST"
 
@@ -794,7 +794,7 @@ fi
 #
 # stage: PULL
 #
-if [ $PULL -ne 0 ]; then
+if (( PULL != 0 )) then
   (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: PULL"
 
@@ -806,7 +806,7 @@ fi
 #
 # stage: BUILD
 #
-if [ $BUILD -ne 0 ]; then
+if (( BUILD != 0 )) then
   (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: BUILD"
 
@@ -857,7 +857,7 @@ fi
 #
 # stage: PUSH
 #
-if [ $PUSH -ne 0 ]; then
+if (( PUSH != 0 )) then
   (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: PUSH"
 
@@ -882,7 +882,7 @@ fi
 #
 # stage: SAVE
 #
-if [ $SAVE -ne 0 ]; then
+if (( SAVE != 0 )) then
   (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: SAVE"
 
@@ -925,7 +925,7 @@ fi
 #
 # stage: LIST
 #
-if [ $LIST -eq 1 ]; then
+if (( LIST == 1 )) then
   (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: LIST"
 
@@ -937,7 +937,7 @@ fi
 #
 # stage: LIST-REG
 #
-if [ $LIST -eq 2 ]; then
+if (( LIST == 2 )) then
   (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: LIST-REG"
 
@@ -959,7 +959,7 @@ fi
 #
 # stage: DELETE-REG
 #
-if [ $DELR -ne 0 ]; then
+if (( DELR != 0 )) then
   (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: DELETE-REG (keep=$DELR,EVAL=$EVAL)"
 
@@ -993,7 +993,7 @@ fi
 #
 # stage: DELETE
 #
-if [ $DEL -ne 0 ]; then
+if (( DEL != 0 )) then
   (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: DELETE (keep=$DEL_KEEP,EVAL=$EVAL)"
 
@@ -1034,7 +1034,7 @@ fi
 #
 # stage: HISTORY
 #
-if [ $HIST -ne 0 ]; then
+if (( HIST != 0 )) then
   (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: HISTORY"
 
@@ -1054,7 +1054,7 @@ fi
 #
 # stage: INSPECT
 #
-if [ $INSPECT -ne 0 ]; then
+if (( INSPECT != 0 )) then
   (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: INSPECT"
 
@@ -1071,7 +1071,7 @@ fi
 #
 # stage: PRUNE
 #
-if [ $PRUNE -ne 0 ]; then
+if (( PRUNE != 0 )) then
   (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: PRUNE (TYPE=$PRUNE_TYPE)"
 
@@ -1096,7 +1096,7 @@ fi
 #
 # stage: BUILDF
 #
-if [ $BUILDF -ne 0 ]; then
+if (( BUILDF != 0 )) then
   (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: BUILD-FROM-LIST"
 
@@ -1117,7 +1117,7 @@ fi
 #
 # stage: CHAIN
 #
-if [ $CHAIN -ne 0 ]; then
+if (( CHAIN != 0 )) then
   (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: CHAIN"
 
@@ -1155,7 +1155,7 @@ fi
 #
 # stage: FILES
 #
-if [ $FILES -ne 0 ]; then
+if (( FILES != 0 )) then
   (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: FILES"
 
@@ -1172,7 +1172,7 @@ fi
 #
 # stage: RUN
 #
-if [ $RUN -eq 1 ]; then
+if (( RUN == 1 )) then
   (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: RUN"
 
@@ -1192,7 +1192,7 @@ fi
 #
 # stage: RUN-REG
 #
-if [ $RUN -eq 2 ]; then
+if (( RUN == 2 )) then
   (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: RUN-REG"
 
@@ -1214,7 +1214,7 @@ fi
 #
 # stage: RUN-K8S
 #
-if [ $RUN -eq 3 ]; then
+if (( RUN == 3 )) then
   (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: RUN-K8S"
 
@@ -1237,7 +1237,7 @@ fi
 #
 # stage: EXEC
 #
-if [ $EXEC -eq 1 ]; then
+if (( EXEC == 1 )) then
   (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: EXEC"
 
