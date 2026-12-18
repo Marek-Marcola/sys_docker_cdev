@@ -331,7 +331,7 @@ done
 #
 # stage: HELP
 #
-if (( HELP == 1 )) then
+if (( HELP == 1 )); then
   echo "Container development tools (docker,podman)."
   echo ""
   echo "$SN -ver                                                    # version"
@@ -473,7 +473,7 @@ fi
 #
 # stage: VERSION
 #
-if (( VERSION == 1 )) then
+if (( VERSION == 1 )); then
   echo "${0##*/}  $VERSION_BIN"
   [[ "$VERSION_ENV" != "" ]] && echo "cdev.env $VERSION_ENV"
   if [ $(type -t docker) ]; then
@@ -497,7 +497,7 @@ fi
 #
 # stage: ARCHIVE
 #
-if (( ARCHIVE == 1 )) then
+if (( ARCHIVE == 1 )); then
   (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: ARCHIVE (DIR=$ARCHIVE_DIR)"
 
@@ -526,7 +526,7 @@ fi
 #
 # stage: INSTALL-RSYNC
 #
-if (( INSTALL_RSYNC == 1 )) then
+if (( INSTALL_RSYNC == 1 )); then
   (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: INSTALL-RSYNC (EVAL=$EVAL HL=$INSTALL_RSYNC_HL)"
 
@@ -586,7 +586,7 @@ fi
 #
 # stage: INSTALL-ANPB
 #
-if (( INSTALL_ANPB == 1 )) then
+if (( INSTALL_ANPB == 1 )); then
   (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: INSTALL-ANPB (EVAL=$EVAL HP=$INSTALL_ANPB_HP)"
 
@@ -607,7 +607,7 @@ fi
 #
 # stage: STAGE-LIST
 #
-if (( STAGE_LIST == 1 )) then
+if (( STAGE_LIST == 1 )); then
   cat $COMM | grep '^#' | grep 'stage:'
   exit 0
 fi
@@ -615,7 +615,7 @@ fi
 #
 # stage: INFO
 #
-if (( QUIET == 0 )) then
+if (( QUIET == 0 )); then
   (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: INFO"
 
@@ -672,7 +672,7 @@ fi
 #
 # stage: ENV-SHOW
 #
-if (( ESHOW == 1 )) then
+if (( ESHOW == 1 )); then
   (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: ENV-SHOW"
 
@@ -689,7 +689,7 @@ fi
 #
 # stage: SPOOLER-LOAD
 #
-if (( SLOAD != 0 )) then
+if (( SLOAD != 0 )); then
   (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: SPOOLER-LOAD"
 
@@ -770,7 +770,7 @@ fi
 #
 # stage: SPOOLER-LIST
 #
-if (( SLIST != 0 )) then
+if (( SLIST != 0 )); then
   (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: SPOOLER-LIST"
 
@@ -794,7 +794,7 @@ fi
 #
 # stage: PULL
 #
-if (( PULL != 0 )) then
+if (( PULL != 0 )); then
   (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: PULL"
 
@@ -806,7 +806,7 @@ fi
 #
 # stage: BUILD
 #
-if (( BUILD != 0 )) then
+if (( BUILD != 0 )); then
   (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: BUILD"
 
@@ -857,7 +857,7 @@ fi
 #
 # stage: PUSH
 #
-if (( PUSH != 0 )) then
+if (( PUSH != 0 )); then
   (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: PUSH"
 
@@ -882,7 +882,7 @@ fi
 #
 # stage: SAVE
 #
-if (( SAVE != 0 )) then
+if (( SAVE != 0 )); then
   (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: SAVE"
 
@@ -925,7 +925,7 @@ fi
 #
 # stage: LIST
 #
-if (( LIST == 1 )) then
+if (( LIST == 1 )); then
   (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: LIST"
 
@@ -937,7 +937,7 @@ fi
 #
 # stage: LIST-REG
 #
-if (( LIST == 2 )) then
+if (( LIST == 2 )); then
   (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: LIST-REG"
 
@@ -959,7 +959,7 @@ fi
 #
 # stage: DELETE-REG
 #
-if (( DELR != 0 )) then
+if (( DELR != 0 )); then
   (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: DELETE-REG (keep=$DELR,EVAL=$EVAL)"
 
@@ -993,7 +993,7 @@ fi
 #
 # stage: DELETE
 #
-if (( DEL != 0 )) then
+if (( DEL != 0 )); then
   (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: DELETE (keep=$DEL_KEEP,EVAL=$EVAL)"
 
@@ -1002,7 +1002,7 @@ if (( DEL != 0 )) then
     exit 1
   fi
 
-  if ! [[ $DEL_KEEP =~ ^[0-9]+$ ]] ; then
+  if ! [[ $DEL_KEEP =~ ^[0-9]+$ ]]; then
     echo "$ID: E: keep not integer"
     exit 1
   fi
@@ -1034,7 +1034,7 @@ fi
 #
 # stage: HISTORY
 #
-if (( HIST != 0 )) then
+if (( HIST != 0 )); then
   (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: HISTORY"
 
@@ -1054,7 +1054,7 @@ fi
 #
 # stage: INSPECT
 #
-if (( INSPECT != 0 )) then
+if (( INSPECT != 0 )); then
   (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: INSPECT"
 
@@ -1071,7 +1071,7 @@ fi
 #
 # stage: PRUNE
 #
-if (( PRUNE != 0 )) then
+if (( PRUNE != 0 )); then
   (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: PRUNE (TYPE=$PRUNE_TYPE)"
 
@@ -1096,7 +1096,7 @@ fi
 #
 # stage: BUILDF
 #
-if (( BUILDF != 0 )) then
+if (( BUILDF != 0 )); then
   (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: BUILD-FROM-LIST"
 
@@ -1117,7 +1117,7 @@ fi
 #
 # stage: CHAIN
 #
-if (( CHAIN != 0 )) then
+if (( CHAIN != 0 )); then
   (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: CHAIN"
 
@@ -1155,7 +1155,7 @@ fi
 #
 # stage: FILES
 #
-if (( FILES != 0 )) then
+if (( FILES != 0 )); then
   (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: FILES"
 
@@ -1172,7 +1172,7 @@ fi
 #
 # stage: RUN
 #
-if (( RUN == 1 )) then
+if (( RUN == 1 )); then
   (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: RUN"
 
@@ -1192,7 +1192,7 @@ fi
 #
 # stage: RUN-REG
 #
-if (( RUN == 2 )) then
+if (( RUN == 2 )); then
   (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: RUN-REG"
 
@@ -1214,7 +1214,7 @@ fi
 #
 # stage: RUN-K8S
 #
-if (( RUN == 3 )) then
+if (( RUN == 3 )); then
   (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: RUN-K8S"
 
@@ -1237,7 +1237,7 @@ fi
 #
 # stage: EXEC
 #
-if (( EXEC == 1 )) then
+if (( EXEC == 1 )); then
   (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: EXEC"
 
