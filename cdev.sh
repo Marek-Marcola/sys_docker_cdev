@@ -2,7 +2,7 @@
 #
 # Docker/OCI image lifecycle management.
 
-VERSION_BIN="261217"
+VERSION_BIN="261227"
 
 SN="${0##*/}"
 ID="[${SN%.sh}]"
@@ -532,50 +532,29 @@ if (( INSTALL_RSYNC == 1 )); then
 
   [[ $EVAL -ne 1 ]] && EVAL_OPT="-n" || EVAL_OPT=""
 
-  if [ -f cdev.sh ]; then
-    for d in /usr/local/bin/ /pub/pkb/pb/playbooks/999210-cdev/files/; do
-      if [ -d $d ]; then
-        set -ex
-        rsync -ai $EVAL_OPT cdev.sh $d
-        { set +ex; } 2>/dev/null
-      fi
-    done
-  elif [ -f /pub/pkb/pb/playbooks/999210-cdev/files/cdev.sh ]; then
-    for h in $(echo $INSTALL_RSYNC_HL|sed 's/,/ /g'); do
+  PBDIR=/pub/pkb/pb/playbooks/999210-cdev/files
+
+  if [[ -f README.md ]] && [[ -f cdev.sh ]]; then
+    for h in ${INSTALL_RSYNC_HL//,/ }; do
       set -ex
-      rsync -ai $EVAL_OPT /pub/pkb/pb/playbooks/999210-cdev/files/cdev.sh $h:/usr/local/bin/cdev.sh
+      rsync -ai $EVAL_OPT cdev.sh $h:/usr/local/bin
+      rsync -ai $EVAL_OPT cdev.env $h:/usr/local/etc
+      rsync -ai $EVAL_OPT zlocal-cdev.sh $h:/etc/profile.d
       { set +ex; } 2>/dev/null
     done
-  fi
-
-  if [ -f cdev.env ]; then
-    for d in /usr/local/etc/ /pub/pkb/pb/playbooks/999210-cdev/files/; do
-      if [ -d $d ]; then
-        set -ex
-        rsync -ai $EVAL_OPT cdev.env $d
-        { set +ex; } 2>/dev/null
-      fi
-    done
-  elif [ -f /pub/pkb/pb/playbooks/999210-cdev/files/cdev.env ]; then
-    for h in $(echo $INSTALL_RSYNC_HL|sed 's/,/ /g'); do
+    if [[ -d $PBDIR ]]; then
       set -ex
-      rsync -ai $EVAL_OPT /pub/pkb/pb/playbooks/999210-cdev/files/cdev.env $h:/usr/local/etc/cdev.env
+      rsync -ai $EVAL_OPT cdev.sh $PBDIR
+      rsync -ai $EVAL_OPT cdev.env $PBDIR
+      rsync -ai $EVAL_OPT zlocal-cdev.sh $PBDIR
       { set +ex; } 2>/dev/null
-    done
-  fi
-
-  if [ -f zlocal-cdev.sh ]; then
-    for d in /etc/profile.d/ /pub/pkb/pb/playbooks/999210-cdev/files/; do
-      if [ -d $d ]; then
-        set -ex
-        rsync -ai $EVAL_OPT zlocal-cdev.sh $d
-        { set +ex; } 2>/dev/null
-      fi
-    done
-  elif [ -f /pub/pkb/pb/playbooks/999210-cdev/files/zlocal-cdev.sh ]; then
-    for h in $(echo $INSTALL_RSYNC_HL|sed 's/,/ /g'); do
+    fi
+  elif [[ -f $PBDIR/cdev.sh ]]; then
+    for h in ${INSTALL_RSYNC_HL//,/ }; do
       set -ex
-      rsync -ai $EVAL_OPT /pub/pkb/pb/playbooks/999210-cdev/files/zlocal-cdev.sh $h:/etc/profile.d/zlocal-cdev.sh
+      rsync -ai $EVAL_OPT $PBDIR/cdev.sh $h:/usr/local/bin
+      rsync -ai $EVAL_OPT $PBDIR/cdev.env $h:/usr/local/etc
+      rsync -ai $EVAL_OPT $PBDIR/zlocal-cdev.sh $h:/etc/profile.d
       { set +ex; } 2>/dev/null
     done
   fi
