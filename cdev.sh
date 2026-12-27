@@ -416,9 +416,9 @@ n2a() {
 # stage: CONFIG
 #
 for f in /usr/local/etc/cdev.env $HOME/.cdev.env .cdev.env $CDEVENV; do
-  if [ -e $f ]; then
-    [[ "$EFILE" != "" ]] && EFILE="$EFILE $f" || EFILE="$f"
-    . ${f}
+  if [[ -e $f ]]; then
+    [[ -n $EFILE ]] && EFILE="$EFILE $f" || EFILE="$f"
+    . $f
   fi
 done
 
@@ -429,15 +429,16 @@ if [[ -n $RUN_OPT_CUSTOM2 ]]; then
   RUN_OPT_CUSTOM2=$(echo $RUN_OPT_CUSTOM2|xargs)
 fi
 
-VERS=$(echo $VER|tr "," " ")
+VERS=${VER//,/ }
 VER=$(echo $VERS|awk '{printf "%s",$1}')
 
-[[ "$NA1" = "1"  ]] && RUN_OPT_CUSTOM1=""
-[[ "$NA2" = "1"  ]] && RUN_OPT_CUSTOM2=""
-[[ "$DATE" = ""  ]] && DATE="$(date '+%s')"
-[[ "$VER" != ""  ]] && TAGS="$VER.$(date -d @$DATE '+%y%m%d%H%M') $TAGS"
-[[ "$TAG" != ""  ]] && TAGS="$TAGS $TAG"
-[[ "$FREG" != "" ]] && FROM="$FREG/$FROM"
+[[ "$NA1" = "1" ]] && RUN_OPT_CUSTOM1=""
+[[ "$NA2" = "1" ]] && RUN_OPT_CUSTOM2=""
+
+[[ -z $DATE ]] && DATE="$(date '+%s')"
+[[ -n $VER  ]] && TAGS="$VER.$(date -d @$DATE '+%y%m%d%H%M') $TAGS"
+[[ -n $TAG  ]] && TAGS="$TAGS $TAG"
+[[ -n $FREG ]] && FROM="$FREG/$FROM"
 
 TAGS=${TAGS//,/ }
 
